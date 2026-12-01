@@ -1,11 +1,12 @@
 # osdi-paper-audit
 
-A portable Agent Skill for auditing and polishing **OSDI / SOSP / EuroSys / NSDI** systems papers across four authoritative lenses:
+A portable Agent Skill for auditing and polishing **OSDI / SOSP / EuroSys / NSDI** systems papers across five authoritative lenses:
 
 1. **Levin & Redell** — *How (and How Not) to Write a Good Systems Paper* (Originality, Reality, Lessons, Choices, Context, Focus, Presentation)
 2. **Gopen & Swan** — *The Science of Scientific Writing* (Topic/Stress positions, Subject–Verb proximity, Action in Verbs, Old→New chain)
 3. **OSDI/SOSP PC Reviewer Viewpoint** — Timothy Roscoe's systems review method & USENIX OSDI PC criteria (Round-1 cut, technical soundness, claim–evidence alignment, baselines & ablations)
 4. **Humanizer v4.0.0** — Removing AI staging, forced rhythm, em-dashes, inflation, and draft residue without altering technical facts
+5. **CQP Corpus Grounding & Antipattern Verification** — Optional corpus-grounded terminology checks (`keyness`, `freq`), 8-gram overlap verification (`0.0%`), and regex antipattern scanning over `$PAPER_CORPUS` when paired with `paper-writing` and `antipattern-review`
 
 Includes a zero-dependency Python LaTeX linter (`scripts/lint_paper.py`) that auto-discovers active `\input` files from `main.tex` (supporting `sections/`, `text/`, or flat layouts), checks Gopen & Swan / Humanizer metrics, flags broken `\ref`/`\Cref`/`\autoref` targets, scans inline `\todo` / author comment macros, and detects unused figure/table assets.
 
