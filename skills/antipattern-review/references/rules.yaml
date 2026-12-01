@@ -1,0 +1,131 @@
+rules:
+  - id: 1
+    name: comma-enabling
+    type: regex
+    pattern: ',\s+enabling\b'
+    guidance: >
+      Avoid attaching an important outcome
+      using ", enabling ..." constructions.
+    should_match:
+      - "The method reduces traffic, enabling faster execution."
+    should_not_match:
+      - "The enabling conditions are satisfied."
+
+  - id: 2
+    name: not-only-but-also
+    type: regex
+    pattern: '\bnot only\b[^.!?;]*?\bbut also\b'
+    guidance: >
+      Avoid "not only ... but also ..."
+      parallel constructions.
+
+  - id: 3
+    name: subject-therefore-verb
+    type: regex
+    pattern: '\btherefore\b'
+    guidance: >
+      Avoid placing "therefore" between
+      the grammatical subject and its main verb
+      (e.g., "This approach therefore reduces ...").
+      The pattern finds every "therefore" inside a sentence;
+      judge in context whether it sits between the subject
+      and the verb ("and therefore reduces" does not).
+    should_match:
+      - "This approach therefore reduces the overhead."
+    should_not_match:
+      - "Therefore, this approach reduces the overhead."
+
+  - id: 4
+    name: resulting-adjective
+    type: regex
+    pattern: '\b[Rr]esulting\b(?!\s+(?:in|from)\b)'
+    guidance: >
+      Avoid "resulting" used as an adjective
+      (e.g., "the resulting overhead").
+    should_match:
+      - "The resulting overhead is negligible."
+    should_not_match:
+      - "Batching amortizes the cost, resulting in higher throughput."
+
+  - id: 5
+    name: simple
+    type: regex
+    pattern: '\b[Ss]imple\b'
+    guidance: >
+      Avoid the word "simple".
+    should_match:
+      - "We adopt a simple heuristic."
+    should_not_match:
+      - "This design simplifies the datapath."
+
+  - id: 6
+    name: but
+    type: regex
+    pattern: '\b[Bb]ut\b(?!\s+also\b)'
+    guidance: >
+      Avoid the word "but".
+      "not only ... but also ..." is covered by not-only-but-also.
+    should_match:
+      - "The cache is small but fast."
+    should_not_match:
+      - "It is not only fast but also accurate."
+
+  - id: 7
+    name: comma-with
+    type: regex
+    pattern: ',\s+with\b'
+    guidance: >
+      Avoid attaching information
+      using ", with ..." constructions.
+    should_match:
+      - "The system reduces latency, with only 3% area overhead."
+    should_not_match:
+      - "We compare our design with prior work."
+
+  - id: 8
+    name: comma-so
+    type: regex
+    pattern: ',\s+so\b(?!-|\s+that\b|\s+as\s+to\b)'
+    guidance: >
+      Avoid connecting clauses
+      using ", so ..." constructions.
+      ", so that ..." and ", so as to ..." are allowed.
+    should_match:
+      - "The buffer is full, so the scheduler stalls."
+    should_not_match:
+      - "This is the so-called memory wall."
+      - "The array is split, so that two kernels run concurrently."
+      - "The design selects a few frames, so as to maximize throughput."
+
+  - id: 9
+    name: how
+    type: regex
+    pattern: '\b(?:show|illustrate|demonstrate|depict|delineate|describe|discuss|explain|detail|present)(?:s|es|d|ed)?\s+how\b|\bdetails\s+(?:about|on)\s+how\b'
+    guidance: >
+      Avoid introducing a figure, listing, or section
+      with "<verb> how ..." constructions
+      (e.g., "Figure 3 shows how ..." or
+      "This section describes how ...").
+    should_match:
+      - "Figure 3 illustrates how MX compresses a block of values."
+      - "The following code shows how the gradient is expressed."
+      - "This section describes how the scheduler works."
+      - "Below, we discuss how the units are fused."
+    should_not_match:
+      - "We examine how power levels influence performance."
+      - "The result does not depend on how approximation is applied."
+      - "The metric evaluates how many observations are correct."
+      - "Regardless of how the rows are assigned, the outputs flow vertically."
+
+  - id: 10
+    name: rather-than
+    type: regex
+    pattern: ',\s+rather than\b|\bRather than\b'
+    guidance: >
+      Avoid ", rather than ..." and
+      "Rather than ..., ..." constructions.
+    should_match:
+      - "The design reuses the buffer, rather than allocating a new one."
+      - "Rather than allocating a new buffer, the design reuses it."
+    should_not_match:
+      - "The design reuses the buffer rather than allocating a new one."

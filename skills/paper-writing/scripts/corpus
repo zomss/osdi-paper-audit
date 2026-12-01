@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Run corpus.py with the paper-writing venv (PAPER_WRITING_VENV overrides it).
+set -euo pipefail
+venv="${PAPER_WRITING_VENV:-$HOME/.local/share/paper-writing/venv}"
+if [[ ! -x "$venv/bin/python" ]]; then
+  echo "error: no Python venv at $venv; see the README (Setup) to create it" >&2
+  exit 1
+fi
+here="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec "$venv/bin/python" "$here/corpus.py" "$@"

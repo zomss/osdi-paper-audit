@@ -23,11 +23,11 @@ npx skills add zomss/osdi-paper-audit
 ```bash
 # Global user skills directory (~/.agents/skills)
 git clone https://github.com/zomss/osdi-paper-audit.git /tmp/osdi-paper-audit
-cp -r /tmp/osdi-paper-audit/skills/osdi-paper-audit ~/.agents/skills/
+cp -r /tmp/osdi-paper-audit/skills/* ~/.agents/skills/
 
 # Or check into a paper repository (.agents/skills/) to share automatically with co-authors
 mkdir -p .agents/skills
-cp -r /tmp/osdi-paper-audit/skills/osdi-paper-audit .agents/skills/
+cp -r /tmp/osdi-paper-audit/skills/* .agents/skills/
 ```
 
 ---
@@ -58,17 +58,26 @@ osdi-paper-audit/
 ├── README.md
 ├── LICENSE
 └── skills/
-    └── osdi-paper-audit/
+    ├── osdi-paper-audit/
+    │   ├── SKILL.md
+    │   ├── references/
+    │   │   ├── levin-redell.md
+    │   │   ├── gopen-swan.md
+    │   │   ├── osdi-reviewer.md
+    │   │   └── humanizer-v4.md
+    │   └── scripts/
+    │       └── lint_paper.py
+    ├── antipattern-review/
+    │   ├── SKILL.md
+    │   ├── references/rules.yaml
+    │   └── scripts/{find_candidates.py,rules.py,test_rules.py}
+    └── paper-writing/
         ├── SKILL.md
-        ├── references/
-        │   ├── levin-redell.md
-        │   ├── gopen-swan.md
-        │   ├── osdi-reviewer.md
-        │   └── humanizer-v4.md
-        └── scripts/
-            └── lint_paper.py
+        ├── references/corpus.md
+        └── scripts/{corpus,corpus*.py,requirements.txt}
 ```
 
-## License
+## Credits & License
 
-MIT
+- `antipattern-review` and `paper-writing` are ported with permission from [yoonsung-kim/writing-paper.code](https://github.com/yoonsung-kim/writing-paper.code).
+- MIT License (see `LICENSE`).

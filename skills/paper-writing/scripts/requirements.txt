@@ -1,0 +1,6 @@
+# Python packages for the paper-writing corpus tools; install into the venv
+# described in the README. CWB itself comes from `brew install cwb3`.
+association-measures==0.3.2
+pylatexenc==2.11
+# For antipattern-review, which reads its rules from YAML.
+pyyaml==6.0.3
