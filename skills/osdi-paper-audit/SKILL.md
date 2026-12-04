@@ -24,6 +24,7 @@ Load the relevant reference files in `./references/` relative to this skill dire
 - [Gopen & Swan — Science of Scientific Writing](./references/gopen-swan.md): Topic/Stress positions, Subject–Verb proximity, Action in Verbs, Old→New chain.
 - [OSDI/SOSP Reviewer Viewpoint](./references/osdi-reviewer.md): Timothy Roscoe's systems review method, USENIX OSDI PC criteria, Round-1 cut & rejection modes.
 - [Humanizer v4.0.0 for Systems Prose](./references/humanizer-v4.md): Removing AI staging, forced rhythm, inflation, and draft/process residue without altering technical facts.
+- [Surgical Editing Discipline & Meaning Preservation](./references/editing-discipline.md): Inference economy, Williams *Clarity & Grace* nuances, paragraph-as-question & section handoff, 10-point technical meaning preservation checklist, anti-over-editing guardrails, and 3-question final edit test.
 
 ## Supported Audit Modes
 
@@ -32,6 +33,7 @@ Select the scope matching the user's request:
 - **Story & Motivation Audit**: Focus on Title + Abstract + §1 Introduction + §2 Background + §3 Motivation (and figures/tables therein). Stress-test the unifying OS abstraction, causal chain between principles, strawman/overlap/metric traps, and page budget before Design starts.
 - **Section-Targeted Audit**: Audit requested sections (e.g., Motivation + Design) while still scanning neighboring sections (`main.tex`, Abstract/Intro, Impl, Eval) for terminology drift, broken cross-references, and claim–evidence mismatches.
 - **Overleaf / Remote Git Audit**: When given a git URL (e.g., `https://git@git.overleaf.com/<project-id>`), clone it non-interactively (`GIT_TERMINAL_PROMPT=0 git clone <url> <scratch_dir>`) into a temporary or scratch directory, then run the full procedure on the cloned LaTeX root.
+- **Draft Comparison & Surgical Revision**: Compare two drafts (or polish a target section) by matching passages on explanatory role across moves/splits/merges, applying `editing-discipline.md` (inference economy, paragraph-as-question, section handoff, and the 10-point technical meaning preservation checklist).
 
 ## Audit Procedure
 
@@ -113,6 +115,8 @@ Present the audit cleanly in four parts:
 
 ## Applying Fixes
 When the user approves applying fixes:
-- Apply edits without dropping technical claims, citations, or `\todo` items.
+- Follow `references/editing-discipline.md`: apply **inference economy** (keep passages that already work; cut redundant restatements; spell out confusable distinctions) and avoid anti-over-editing traps (synonym inflation, length-only compression, blanket hedging, hollow transitions).
+- Verify every edited passage against the **10-point technical meaning preservation checklist** (Actor, Scope, Condition, Path, Time, Status, Ownership, Recovery, Modality/Quantifier strength, Evidence attachment) and the **3-question final edit test**; flag any intentional change to technical claims separately as a technical revision.
+- Preserve citations, numbers, LaTeX macros/labels, and unresolved `\todo` / author-comment notes intact.
 - Re-run `lint_paper.py`, `antipattern-review`, and `corpus overlap` (when `$PAPER_CORPUS` is available) to verify `0` defects / `0.0%` overlap.
 - Rebuild the PDF cleanly (0 errors, 0 undefined refs/citations, 0 overfulls) and visually inspect modified pages/figures before syncing.
